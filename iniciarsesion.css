@@ -1,0 +1,265 @@
+/* iniciarsesion.css
+  Estilo específico para la página de inicio de sesión,
+  basado en la imagen y en la paleta de tu styles.css.
+*/
+
+:root {
+  /* Paleta de colores basada en la imagen y tu CSS de referencia */
+  --bg-dark: #1e1e2d; /* Un fondo oscuro, tirando a morado */
+  --bg-container: #2c2c3e; /* Fondo para el contenedor */
+  --border-color: #4a4a6a;
+  --accent-primary: #6c5ce7; /* Morado principal para botones e inputs */
+  --accent-secondary: #8a7ff0; /* Un morado más claro para hover */
+  --text-light: #e0e0e0;
+  --text-muted: #a0a0a0;
+  --text-dark: #ffffff; /* Texto sobre botones morados */
+}
+
+/* Reseteo básico y configuración general */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  height: 100%;
+}
+
+body {
+  background-color: var(--bg-dark);
+  color: var(--text-light);
+  font-family: Arial, Helvetica, sans-serif;
+  line-height: 1.5;
+  /* Centramos el contenido verticalmente */
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+/* Header (Barra de navegación superior de la imagen) */
+.main-header {
+  width: 100%;
+  padding: 16px 32px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: var(--bg-container);
+  border-bottom: 1px solid var(--border-color);
+}
+
+.logo-container {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 1.2rem;
+  font-weight: 600;
+}
+
+.logo-icon {
+  font-size: 1.5rem;
+}
+
+.main-nav {
+  display: flex;
+  gap: 12px;
+}
+
+.nav-link {
+  text-decoration: none;
+  color: var(--text-muted);
+  font-weight: 500;
+  padding: 8px 16px;
+  border-radius: 6px;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.nav-link:hover {
+  background-color: var(--border-color);
+  color: var(--text-light);
+}
+
+/* Botón activo (Iniciar Sesion) */
+.nav-link.active {
+  background-color: var(--accent-primary);
+  color: var(--text-dark);
+}
+
+/* Contenido Principal */
+main {
+  flex-grow: 1; /* Ocupa el espacio restante */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 32px 16px; /* Espacio por si la pantalla es pequeña */
+}
+
+/* Contenedor del Formulario */
+.login-container {
+  width: 100%;
+  max-width: 420px;
+  background-color: var(--bg-container);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  padding: 28px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+.login-container h2 {
+  text-align: left;
+  font-size: 1.5rem;
+  margin-bottom: 24px;
+  color: var(--text-light);
+}
+
+/* Formulario */
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px; /* Espacio entre grupos de formulario */
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.form-group label {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+.form-group input[type="email"],
+.form-group input[type="password"] {
+  background-color: var(--accent-primary);
+  border: 1px solid var(--accent-primary);
+  color: var(--text-dark);
+  font-size: 1rem;
+  padding: 12px;
+  border-radius: 6px;
+}
+
+.form-group input::placeholder {
+  color: rgba(255, 255, 255, 0.7);
+  opacity: 1; /* Firefox */
+}
+
+.form-group input:focus {
+  outline: none;
+  border-color: var(--accent-secondary);
+  box-shadow: 0 0 0 3px var(--accent-secondary-transparent, rgba(138, 127, 240, 0.3));
+}
+
+/* Opciones (Recuérdame y Olvidaste) */
+.form-options {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.85rem;
+}
+
+.remember-me {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--text-muted);
+  cursor: pointer;
+}
+
+.forgot-password {
+  color: var(--text-muted);
+  text-decoration: none;
+}
+
+.forgot-password:hover {
+  text-decoration: underline;
+  color: var(--text-light);
+}
+
+/* Botones */
+.btn {
+  padding: 12px;
+  font-size: 1rem;
+  font-weight: 600;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background-color 0.2s, transform 0.1s;
+}
+
+.btn:hover {
+  transform: translateY(-1px);
+}
+
+.btn-primary {
+  background-color: var(--accent-primary);
+  color: var(--text-dark);
+}
+
+.btn-primary:hover {
+  background-color: var(--accent-secondary);
+}
+
+/* Separador "o" */
+.separator {
+  text-align: center;
+  color: var(--text-muted);
+  margin: 20px 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.separator::before,
+.separator::after {
+  content: '';
+  flex-grow: 1;
+  height: 1px;
+  background-color: var(--border-color);
+}
+
+/* Botones sociales */
+.social-logins {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.btn-social {
+  background-color: var(--accent-primary);
+  color: var(--text-dark);
+}
+
+.btn-social:hover {
+  background-color: var(--accent-secondary);
+}
+
+/* Footer */
+footer {
+  width: 100%;
+  text-align: center;
+  padding: 24px 0;
+  margin-top: auto; /* Empuja el footer hacia abajo */
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  border-top: 1px solid var(--border-color);
+  background-color: var(--bg-container);
+}
+
+/* Responsividad simple */
+@media (max-width: 480px) {
+  .login-container {
+    /* En móviles, quitamos el borde y la sombra para que ocupe toda la pantalla */
+    border: none;
+    box-shadow: none;
+    padding: 16px;
+    background-color: transparent;
+  }
+
+  .main-header {
+    padding: 12px 16px;
+    flex-direction: column;
+    gap: 8px;
+  }
+}

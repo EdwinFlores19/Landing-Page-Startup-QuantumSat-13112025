@@ -1,0 +1,151 @@
+/* Simple student-style CSS
+	 - Fondo negro
+	 - Texto claro
+	 - Botones azules para la clase .id29ff
+	 - Minimal y fácil de entender
+*/
+
+:root{
+	--bg: #000000;
+	--text: #e6e6e6;
+	--muted: #bdbdbd;
+	/* Asumí el azul pedido como #1d29ff (puedo cambiarlo si prefieres otro valor) */
+	--accent: #1d29ff;
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{
+	background:var(--bg);
+	color:var(--text);
+	font-family: Arial, Helvetica, sans-serif;
+	line-height:1.4;
+	padding:20px;
+}
+
+/* Header */
+header{
+	display:flex;
+	gap:10px;
+	align-items:center;
+	justify-content:flex-start;
+	flex-wrap:wrap;
+	margin-bottom:24px;
+}
+
+/* Botones: usamos los <button> existentes en el HTML */
+header button{
+	background:transparent;
+	border:1px solid rgba(255,255,255,0.12);
+	padding:8px 12px;
+	border-radius:6px;
+	cursor:pointer;
+}
+
+/* Los enlaces dentro de los botones */
+header button a{
+	color:var(--text);
+	text-decoration:none;
+	font-weight:600;
+	display:inline-block;
+}
+
+/* Botón destacado con clase .id29ff */
+header button.id29ff{
+	background:var(--accent);
+	border-color:var(--accent);
+	/* empuja este botón y los siguientes hacia la derecha */
+	margin-left:auto;
+}
+
+/* Ensure anchors with .id29ff match the header button look (simple student style) */
+a.id29ff, button.id29ff{
+	background:var(--accent);
+	border:2px solid var(--accent);
+	color:#fff;
+	padding:8px 12px;
+	border-radius:8px;
+	text-decoration:none;
+	display:inline-block;
+	font-weight:600;
+}
+
+/* Centered CTA under the hero */
+.main-cta-wrapper{
+	display:flex;
+	justify-content:center;
+	margin:18px 0 28px 0;
+}
+
+.main-cta:hover, header button.id29ff:hover{opacity:0.95;transform:translateY(-1px)}
+
+header button.id29ff a{
+	color:#fff;
+}
+
+header button:hover{transform:translateY(-1px);opacity:0.95}
+
+/* Contenido */
+main{max-width:900px;margin:0 auto}
+h1{font-size:28px;margin-bottom:8px;color:#fff}
+h3{font-size:18px;color:var(--muted);margin-bottom:16px}
+section div{background:rgba(255,255,255,0.03);padding:16px;border-radius:8px}
+
+/* Grid simple para las features */
+.features-grid{
+	display:flex;
+	flex-wrap:wrap;
+	gap:14px;
+	margin-top:12px;
+	align-items:flex-start;
+}
+
+/* Estilo simple para cada feature: fondo azul, texto claro, forma ligeramente ovalada */
+.feature{
+	display:flex;
+	flex-direction:column;
+	align-items:center;
+	justify-content:center;
+	width:220px;
+	height:120px;
+	padding:12px;
+	border-radius:16px;
+	background:var(--accent);
+	color:#fff;
+	border:2px solid rgba(0,0,0,0.08);
+	box-shadow: 0 2px 6px rgba(0,0,0,0.18);
+	text-align:center;
+}
+
+/* Texto de descripción sobre fondo azul: un poco más claro */
+.feature .feature-desc{color:rgba(255,255,255,0.9);font-size:13px;margin-top:8px;line-height:1.2}
+
+@media (max-width:720px){
+	.feature{width:48%;height:auto}
+}
+
+@media (max-width:520px){
+	.feature{width:100%;height:auto;border-radius:12px}
+}
+
+/* Descripción pequeña bajo cada feature */
+.feature h3{font-size:16px;margin:0}
+.feature .feature-desc{
+	font-size:13px;
+	color:var(--muted);
+	margin-top:8px;
+	line-height:1.2;
+}
+
+/* Footer */
+footer{margin-top:40px;text-align:center;color:var(--muted);font-size:14px;padding:12px 0;border-top:1px solid rgba(255,255,255,0.04)}
+
+/* Accesibilidad: foco en botones */
+button:focus{outline:3px solid rgba(29,41,255,0.18);outline-offset:2px}
+
+/* Responsivo simple */
+@media (max-width:520px){
+	header{gap:6px}
+	h1{font-size:22px}
+}
+
